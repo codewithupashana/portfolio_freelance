@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Upashana Banik | Creative Designer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:Poppins;
+margin:0;
+background:url("bgg4.png");
+background-size:cover;
+background-attachment:fixed;
+}
+
+:root{
+--orange:#FF7A18;
+}
+
+/* HEADER */
+
+header{
+background:url("bgg.jpg");
+background-size:cover;
+background-position:center;
+padding:90px 20px;
+}
+
+.profile{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:50px;
+flex-wrap:wrap;
+}
+
+.profile img{
+width:280px;
+height:340px;
+object-fit:cover;
+border-radius:8px;
+}
+
+header h1{
+font-size:60px;
+margin:0;
+font-weight:800;
+color:black;
+}
+
+.tagline{
+font-family:"Playfair Display";
+font-size:22px;
+font-weight:bold;
+margin-top:10px;
+color:black;
+max-width:450px;
+}
+
+.cta-links{
+margin-top:25px;
+}
+
+.button{
+background:var(--orange);
+color:white;
+padding:14px 26px;
+border-radius:30px;
+text-decoration:none;
+margin-right:15px;
+transition:.3s;
+font-weight:600;
+}
+
+.button:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 18px rgba(0,0,0,0.25);
+}
+
+/* NAV */
+
+nav{
+background:white;
+text-align:center;
+padding:16px;
+border-bottom:3px solid var(--orange);
+}
+
+nav a{
+margin:0 18px;
+text-decoration:none;
+font-weight:600;
+color:var(--orange);
+}
+
+/* SECTIONS */
+
+section{
+padding:80px 20px;
+max-width:1100px;
+margin:auto;
+}
+
+h2{
+text-align:center;
+color:var(--orange);
+font-weight:800;
+font-size:32px;
+margin-bottom:35px;
+}
+
+/* ABOUT */
+
+#about{
+background:transparent;
+padding:50px 40px;
+}
+
+#about p{
+line-height:1.8;
+font-size:16px;
+color:black;
+}
+
+/* SERVICES */
+
+.cards{
+display:flex;
+flex-wrap:wrap;
+gap:30px;
+justify-content:center;
+}
+
+.flip-card{
+background:transparent;
+width:230px;
+height:150px;
+perspective:1000px;
+}
+
+.flip-card-inner{
+position:relative;
+width:100%;
+height:100%;
+transition:transform 0.6s;
+transform-style:preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner{
+transform:rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+border-radius:40px;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+text-align:center;
+}
+
+.flip-card-front{
+background:var(--orange);
+color:white;
+font-weight:bold;
+}
+
+.flip-card-back{
+background:white;
+transform:rotateY(180deg);
+font-size:14px;
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* PORTFOLIO */
+
+.gallery-row{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+margin-bottom:30px;
+}
+
+.gallery-row img,
+.gallery-row video{
+width:240px;
+border-radius:12px;
+box-shadow:0 6px 16px rgba(0,0,0,0.25);
+transition:.3s;
+object-fit:cover;
+}
+
+.gallery-row img:hover,
+.gallery-row video:hover{
+transform:scale(1.07);
+}
+
+/* CONTACT */
+
+#contact{
+text-align:center;
+font-size:18px;
+padding:50px;
+}
+
+#contact h2{
+font-weight:900;
+font-size:34px;
+}
+
+.contact-line{
+color:black;
+margin-bottom:20px;
+font-weight:500;
+}
+
+/* FOOTER */
+
+footer{
+background:#0d2a52;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:40px;
+}
+
+/* POPUP */
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+
+.popup-content{
+background:white;
+padding:30px;
+border-radius:12px;
+text-align:center;
+width:300px;
+}
+
+.popup-content h3{
+margin-top:0;
+}
+
+.close{
+cursor:pointer;
+float:right;
+font-size:20px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="profile">
+
+<img src="photo.jpg">
+
+<div>
+
+<h1>Upashana Banik</h1>
+
+<p class="tagline">
+"Turning ideas into visually compelling designs that communicate, engage, and inspire."
+</p>
+
+<div class="cta-links">
+<a class="button" href="#portfolio">View My Work</a>
+<a class="button" onclick="openPopup()">Hire Me</a>
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+<nav>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#portfolio">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+
+<h2>About Me</h2>
+
+<p>
+
+I am a creative designer and Business Analyst based at Bangalore but originally from Kolkata, West Bengal who has been working as a freelance designer for the past few months, helping brands and individuals create engaging visual content. I have done my Btech in Information Technology from KIIT University, Bhubaneshwar.
+
+<br><br>
+
+With a strong eye for visual storytelling and communication, I specialize in designing social media posts, posters, presentations, hoardings, standees, marketing creatives and many more.
+
+<br><br>
+
+My approach combines creativity with a business focused mindset, allowing me to design visuals that are not only aesthetically appealing but also effective in communicating a brand’s message.
+
+<br><br>
+
+Feel free to reach out if you are looking for creative, professional, and business-focused designs.
+
+<br><br>
+
+<b>Fast delivery • Client-focused approach • Creative & business-oriented designs</b>
+
+</p>
+
+</section>
+
+<section id="services">
+
+<h2>Services</h2>
+
+<div class="cards">
+
+<div class="flip-card">
+<div class="flip-card-inner">
+<div class="flip-card-front">Presentation Design</div>
+<div class="flip-card-back">
+Professional PowerPoint presentations for business and academic use.
+</div>
+</div>
+</div>
+
+<div class="flip-card">
+<div class="flip-card-inner">
+<div class="flip-card-front">Social Media Creatives</div>
+<div class="flip-card-back">
+Instagram, marketing creatives and brand promotions.
+</div>
+</div>
+</div>
+
+<div class="flip-card">
+<div class="flip-card-inner">
+<div class="flip-card-front">Posters & Flyers</div>
+<div class="flip-card-back">
+Marketing posters, flyers, hoardings and standees.
+</div>
+</div>
+</div>
+
+<div class="flip-card">
+<div class="flip-card-inner">
+<div class="flip-card-front">Invitation Cards</div>
+<div class="flip-card-back">
+Creative invitations for weddings and events.
+</div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="portfolio">
+
+<h2>Project Gallery</h2>
+
+<div class="gallery-row">
+
+<img src="chocolate.gif">
+
+<video autoplay loop muted playsinline>
+<source src="coffee.mp4" type="video/mp4">
+</video>
+
+<img src="strawberry.gif">
+<img src="thumbnail.png">
+<img src="pujo1.gif">
+<img src="pujo2.gif">
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2>Let's Work Together</h2>
+
+<p class="contact-line">
+Feel free to reach out through this mail or contact at this number for further details.
+</p>
+
+Phone: 8240152592  
+<br>
+Email: meghabanik19@gmail.com  
+<br>
+Instagram: _upashana.banik_
+
+</section>
+
+<footer>
+
+© 2026 Upashana Banik | Creative Designer
+
+</footer>
+
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<span class="close" onclick="closePopup()">&times;</span>
+
+<h3>Contact Me</h3>
+
+<p>📱 WhatsApp: 8240152592</p>
+
+<p>📧 Email: meghabanik19@gmail.com</p>
+
+<p>📸 Instagram: _upashana.banik_</p>
+
+</div>
+
+</div>
+
+<script>
+
+function openPopup(){
+document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
